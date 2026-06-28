@@ -1,0 +1,26 @@
+{
+  "name": "cvk-assistant",
+  "version": "1.0.0",
+  "description": "Інтерактивний виборчий помічник | Центральна виборча комісія України",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "cvk",
+    "elections",
+    "ukraine",
+    "assistant",
+    "accessibility"
+  ],
+  "author": "Central Election Commission of Ukraine",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^4.4.9"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1"
+  }
+}
