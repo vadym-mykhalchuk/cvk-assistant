@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: './', // Ensures assets are loaded relative to index.html for GitHub pages
+  base: '/cvk-assistant/', // Ensures assets are loaded relative to repo name for GitHub pages
 });
