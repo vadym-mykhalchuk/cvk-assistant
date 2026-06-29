@@ -24,6 +24,7 @@
     "vite": "^4.4.9"
   },
   "dependencies": {
-    "chart.js": "^4.5.1"
+    "chart.js": "^4.5.1",
+    "markdown-pdf": "^11.0.0"
   }
 }

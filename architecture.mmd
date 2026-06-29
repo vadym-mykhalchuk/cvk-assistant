@@ -1,0 +1,22 @@
+graph TD
+    User([Користувач / Виборець]) --> |Взаємодія через браузер| UI[UI/UX Інтерфейс SPA]
+    
+    subgraph Frontend Application
+        UI --> Router[Клієнтський Роутер]
+        Router --> Module1(Перевірка права голосу)
+        Router --> Module2(Пошук дільниці та Карта)
+        Router --> Module3(Мобільний чекліст)
+        Router --> Module4(AI-помічник)
+        
+        Module3 <--> LocalStorage[(Local Storage)]
+        Module4 <--> DataDict[Локальна база знань]
+    end
+    
+    Module2 --> Leaflet[Leaflet API]
+    Leaflet --> OSM[(OpenStreetMap)]
+    
+    subgraph Hosting & Deployment
+        GitHubActions[GitHub Actions CI/CD] --> GHPages[GitHub Pages]
+    end
+    
+    GHPages --> |Доставка статики| UI

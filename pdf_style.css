@@ -3,7 +3,6 @@ body {
     font-size: 14pt;
     line-height: 1.5;
     text-align: justify;
-    margin: 2cm 2cm 2cm 2cm;
 }
 h1, h2, h3, h4, h5, h6 {
     font-family: "Times New Roman", Times, serif;
@@ -14,7 +13,7 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 10px;
 }
 p {
-    text-indent: 1.25cm;
+    text-indent: 1cm;
     margin-top: 0;
     margin-bottom: 0;
 }
