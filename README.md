@@ -1,64 +1,50 @@
-# Інструкція з розгортання (Deployment Guide)
+# Voter Assistant
 
-Цей проєкт є статичним веб-додатком, створеним за допомогою збирача Vite та написаним на Vanilla JavaScript. У проєкті не використовується бекенд-сервер або бази даних, всі дані завантажуються локально або через відкриті API.
+An accessible web guide for Ukrainian voters: check whether you can vote, find your polling station on a map, and prepare for election day with a checklist and a built-in helper.
 
-## 1. Локальне розгортання (Для розробки та тестування)
+> A student concept project. It is **not** an official product of the Central Election Commission of Ukraine and is not affiliated with it.
 
-### Вимоги:
-- Встановлене середовище [Node.js](https://nodejs.org/) (рекомендується версія 18.x або новіша).
-- Менеджер пакетів `npm` (встановлюється разом з Node.js).
+<!-- Add 1–2 screenshots: docs/screenshot-home.png, docs/screenshot-map.png -->
 
-### Крок 1. Клонування репозиторію
-Завантажте вихідний код проєкту або клонуйте його з репозиторію за допомогою Git:
-```bash
-git clone <посилання_на_ваш_репозиторій>
-cd <назва_папки_проєкту>
+## Features
+
+- **Eligibility check:** a short step-by-step questionnaire
+- **Polling station search:** interactive map on Leaflet and OpenStreetMap
+- **Election-day checklist:** progress is kept in the browser (Local Storage)
+- **Helper:** answers common questions from a local knowledge base
+- **Accessibility:** large text, high contrast, simple navigation for older voters and people with disabilities
+- **Reminders:** browser notifications before election day (service worker)
+
+## Architecture
+
+```mermaid
+graph TD
+    User([Voter]) --> UI[Single-page app]
+    UI --> Check(Eligibility check)
+    UI --> Map(Polling station map)
+    UI --> List(Checklist)
+    UI --> Help(Helper)
+    List <--> LS[(Local Storage)]
+    Help <--> KB[Local knowledge base]
+    Map --> Leaflet[Leaflet] --> OSM[(OpenStreetMap)]
+    CI[GitHub Actions] --> Pages[GitHub Pages] --> UI
 ```
 
-### Крок 2. Встановлення залежностей
-Відкрийте термінал у кореневій папці проєкту та виконайте команду для встановлення всіх необхідних залежностей:
+No back end: everything runs in the browser and is deployed as static files.
+
+## Tech
+
+JavaScript (ES modules) · Vite · Leaflet · Chart.js · GitHub Actions · GitHub Pages
+
+## Run locally
+
 ```bash
 npm install
-```
-
-### Крок 3. Запуск локального сервера
-Після встановлення залежностей запустіть локальний сервер для розробки:
-```bash
 npm run dev
 ```
-У терміналі з'явиться посилання (зазвичай `http://localhost:5173/`), за яким проєкт буде доступний у вашому браузері.
 
----
+Build: `npm run build` (output in `dist/`).
 
-## 2. Розгортання на сервері (Production)
+## Documentation
 
-Для розгортання на реальному сервері або статичному хостингу (наприклад, GitHub Pages, Vercel, Netlify, або власний VPS) необхідно зібрати проєкт.
-
-### Крок 1. Збірка проєкту
-Виконайте команду для оптимізації та мініфікації коду:
-```bash
-npm run build
-```
-Після успішного виконання цієї команди в корені проєкту з'явиться папка `dist`. Саме її вміст потрібно розмістити на сервері.
-
-### Крок 2. Попередній перегляд зібраної версії (Опціонально)
-Щоб перевірити, як працює зібрана версія проєкту локально, використайте команду:
-```bash
-npm run preview
-```
-
-### Крок 3. Розміщення на хостингу
-#### Варіант А: GitHub Pages
-1. Ваш файл `vite.config.js` вже налаштовано правильно (`base: './'`), тому змінювати його не потрібно.
-2. Запустіть `npm run build`.
-3. Завантажте вміст папки `dist` у гілку `gh-pages` вашого репозиторію (або налаштуйте автоматичний GitHub Action).
-
-#### Варіант Б: Vercel / Netlify
-1. Зареєструйтеся на платформі та підключіть свій GitHub репозиторій.
-2. Вкажіть команду для збірки: `npm run build`.
-3. Вкажіть вихідну папку (Publish directory): `dist`.
-4. Натисніть "Deploy". Платформа автоматично збере та запустить ваш проєкт.
-
-#### Варіант В: Власний веб-сервер (Nginx / Apache)
-1. Скопіюйте всі файли з папки `dist` до кореневої директорії вашого веб-сервера (наприклад, `/var/www/html/`).
-2. Налаштуйте сервер так, щоб він віддавав `index.html` при зверненні до домену.
+The full project write-up (in Ukrainian) is in [extended_note.md](extended_note.md).

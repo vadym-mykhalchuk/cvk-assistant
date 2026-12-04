@@ -1,7 +1,7 @@
 {
   "name": "cvk-assistant",
   "version": "1.0.0",
-  "description": "Інтерактивний виборчий помічник | Центральна виборча комісія України",
+  "description": "Інтерактивний виборчий помічник (студентський концепт)",
   "main": "index.html",
   "scripts": {
     "dev": "vite",
@@ -17,7 +17,7 @@
     "assistant",
     "accessibility"
   ],
-  "author": "Central Election Commission of Ukraine",
+  "author": "Vadym Mykhalchuk",
   "license": "MIT",
   "devDependencies": {
     "gh-pages": "^6.3.0",
