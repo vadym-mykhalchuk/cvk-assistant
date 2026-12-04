@@ -60,6 +60,7 @@ function translateLayout() {
 
   // Update HTML Lang Tag
   document.documentElement.setAttribute("lang", state.lang === "uk" ? "uk" : "en");
+  document.title = `${dict.siteTitle} | ${dict.siteSubtitle}`;
 
   // Translation Helper for elements with ID
   const translateEl = (id, dictKey, attribute = "textContent") => {
@@ -79,7 +80,7 @@ function translateLayout() {
   translateEl("site-search-input", "searchPlaceholder", "placeholder");
   translateEl("txt-footer-logo-title", "siteTitle");
   translateEl("txt-footer-logo-subtitle", "siteSubtitle");
-  translateEl("txt-footer-disclaimer", "txt-footer-disclaimer");
+  translateEl("txt-footer-disclaimer", "footerDisclaimer");
   translateEl("txt-footer-contact-title", "footerContactTitle");
   translateEl("txt-footer-address-title", "footerAddressTitle");
   translateEl("txt-footer-address", "footerAddress");
@@ -2363,19 +2364,20 @@ function renderLearningPlatform(container) {
             certBox.innerHTML = `
               <div class="certificate-preview" id="printable-cert">
                 <div style="border: 2px solid var(--accent); padding:24px;">
-                  <h4 style="color:var(--accent); font-size:1.3rem; letter-spacing:2px; text-transform:uppercase;">Сертифікат проходження</h4>
+                  <h4 style="color:var(--accent); font-size:1.3rem; letter-spacing:2px; text-transform:uppercase;">${state.lang === 'uk' ? 'Навчальний сертифікат' : 'Practice certificate'}</h4>
                   <p style="color:rgba(255,255,255,0.6); margin-top:8px;">Цим підтверджується, що</p>
-                  <h3 style="color:#fff; font-size:2rem; margin:16px 0; border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:12px;">${name}</h3>
+                  <h3 id="cert-recipient-name" style="color:#fff; font-size:2rem; margin:16px 0; border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:12px;"></h3>
                   <p style="color:rgba(255,255,255,0.8);">успішно пройшов(-ла) навчання на платформі</p>
-                  <strong style="color:var(--accent); font-size:1.1rem; display:block; margin-top:12px;">Центральної виборчої комісії України</strong>
+                  <strong style="color:var(--accent); font-size:1.1rem; display:block; margin-top:12px;">${t("siteTitle")} · ${t("siteSubtitle")}</strong>
                   <div style="display:flex; justify-content:space-between; align-items:center; margin-top:40px; font-size:0.75rem; color:rgba(255,255,255,0.5);">
                     <span>Дата: ${new Date().toLocaleDateString()}</span>
-                    <span>Серія: CVK-${Math.floor(100000 + Math.random() * 900000)}</span>
+                    <span>${state.lang === 'uk' ? 'Демонстраційний зразок' : 'Demo sample'}</span>
                   </div>
                 </div>
               </div>
               <button class="btn btn-accent" id="btn-print-cert-action" style="margin-top:20px;"><i class="fa-solid fa-print"></i> ${state.lang === 'uk' ? 'Надрукувати сертифікат' : 'Print Certificate'}</button>
             `;
+            certBox.querySelector("#cert-recipient-name").textContent = name;
             certBox.style.display = "block";
             smoothScrollTo(certBox, 120);
 
@@ -2539,10 +2541,10 @@ function renderLearningPlatform(container) {
   const renderQuizzes = (subview) => {
     subview.innerHTML = `
       <div style="background:var(--bg-white); border-radius:var(--radius-md); padding:32px; border:1px solid var(--border); text-align:center;">
-        <h3><i class="fa-solid fa-spell-check"></i> ${state.lang === 'uk' ? 'Атестація виборчих правил' : 'Election Rules Accreditation'}</h3>
+        <h3><i class="fa-solid fa-spell-check"></i> ${state.lang === 'uk' ? 'Тест із виборчих правил' : 'Election Rules Quiz'}</h3>
         <p style="max-width:550px; margin: 12px auto 24px auto;">
-          ${state.lang === 'uk' ? 'Пройдіть комплексну перевірку знань про виборчі процедури, документи та права. Наберіть 100% правильних відповідей та отримайте диплом!' 
-                               : 'Take a comprehensive rules review regarding voting processes. Score 100% to qualify for your official diploma.'}
+          ${state.lang === 'uk' ? 'Перевірте свої знання про виборчі процедури, документи та права.'
+                               : 'Test your knowledge of election procedures, documents, and voting rights.'}
         </p>
         <button class="btn btn-primary" id="btn-start-complex-quiz">${state.lang === 'uk' ? 'Розпочати повний іспит' : 'Start Full Examination'}</button>
       </div>
