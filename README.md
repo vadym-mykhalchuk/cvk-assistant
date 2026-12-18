@@ -1,10 +1,19 @@
 # Voter Assistant
 
+[![Deploy to GitHub Pages](https://github.com/vadym-mykhalchuk/cvk-assistant/actions/workflows/deploy.yml/badge.svg)](https://vadym-mykhalchuk.github.io/cvk-assistant/)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
+**[Live demo](https://vadym-mykhalchuk.github.io/cvk-assistant/)**
+
 An accessible web guide for Ukrainian voters: check whether you can vote, find your polling station on a map, and prepare for election day with a checklist and a built-in helper.
 
 > A student concept project. It is **not** an official product of the Central Election Commission of Ukraine and is not affiliated with it.
 
-<!-- Add 1–2 screenshots: docs/screenshot-home.png, docs/screenshot-map.png -->
+## Screenshots
+
+| Home | Polling station map |
+|---|---|
+| ![Voter Assistant home page](docs/screenshot-home.png) | ![Polling station map](docs/screenshot-map.png) |
 
 ## Features
 
