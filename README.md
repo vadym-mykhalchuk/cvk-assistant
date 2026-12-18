@@ -14,6 +14,8 @@ An accessible web guide for Ukrainian voters: check whether you can vote, find y
 | Home | Polling station map |
 |---|---|
 | ![Voter Assistant home page](docs/screenshot-home.png) | ![Polling station map](docs/screenshot-map.png) |
+| **Eligibility check** | **Election-day checklist** |
+| ![Eligibility check](docs/screenshot-check.png) | ![Election-day checklist](docs/screenshot-checklist.png) |
 
 ## Features
 
